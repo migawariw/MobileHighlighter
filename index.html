@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VSCode Dark+ JS ハイライト 折り返し対応</title>
+<title>MobileHighlighter</title>
 
 <!-- Prism VSCode Dark+ -->
 <link href="https://cdn.jsdelivr.net/npm/prism-themes@1.9.0/themes/prism-vsc-dark-plus.min.css" rel="stylesheet" />
@@ -14,6 +14,7 @@ body {
   background-color: #1e1e1e;
   color: #d4d4d4;
   padding: 0;
+  margin: 0;
 }
 
 h1 { text-align:center; margin-bottom:20px; }
@@ -29,9 +30,10 @@ textarea {
   color: #d4d4d4;
   border: 1px solid #333;
   border-radius: 5px;
-  padding: 10px;
+  padding: 0px;
+  margin: 0;
   font-family: "Fira Code", monospace;
-  font-size: 14px;
+  font-size: 18px;
   resize: vertical;
 }
 
@@ -42,8 +44,8 @@ pre {
   border-radius: 5px;
   margin-top: 20px;
   font-family: "Fira Code", monospace;
-  font-size: 14px;
   line-height: 1.5em;
+  margin: 0;
 
   /* 折り返し */
   white-space: pre-wrap !important;
@@ -56,24 +58,19 @@ pre code {
   overflow-wrap: inherit !important;
 }
 
-/* モバイル用 */
-@media(max-width:600px){
-  textarea, pre code { font-size:12px; }
-}
 </style>
 </head>
 <body>
 
-<h1>VSCode Dark+ JSハイライト（折り返し対応）</h1>
+<h1>Mobile Highlighter</h1>
 
 <label for="fontSize">文字サイズ: <span id="fontSizeLabel">18</span>px</label>
 <input type="range" id="fontSize" min="10" max="24" value="18">
 
-<textarea id="codeInput">
-</textarea>
 
 <pre><code id="highlightedCode" class="language-javascript"></code></pre>
 
+<textarea id="codeInput"></textarea>
 <!-- Prism.js -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/prism.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-javascript.min.js"></script>
@@ -87,6 +84,9 @@ const fontSizeLabel = document.getElementById('fontSizeLabel');
 function updateHighlight() {
   highlightedCode.textContent = textarea.value;
   Prism.highlightElement(highlightedCode);
+  if (textarea.value.trim() !== "") {
+    textarea.style.display = "none";
+  }
 }
 
 textarea.addEventListener('input', updateHighlight);
